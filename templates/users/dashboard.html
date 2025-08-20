@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-image: url("{% static 'images/register_bg.png' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .dashboard-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  .dashboard-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 700px;
+    color: #000;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .dashboard-card h2 {
+    text-align: center;
+    color: #000;
+    margin-bottom: 20px;
+  }
+
+  .dashboard-links {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .dashboard-links a {
+    display: block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    color: #000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .dashboard-links a:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="dashboard-container">
+  <div class="dashboard-card">
+    <h2>Welcome, {{ user.username }} 👋</h2>
+
+    <div class="dashboard-links">
+      <a href="{% url 'book_appointment' %}">📅 Book Appointment</a>
+      <a href="#">📖 View Upcoming Appointments</a>
+      <a href="#">🗓️ Next Appointment Summary</a>
+      <a href="#">☎️ Quick Contact / Support</a>
+      <a href="#">💊 Recent Prescriptions</a>
+      <a href="#">👤 View Profile</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

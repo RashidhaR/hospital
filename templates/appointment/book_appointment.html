@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}book-appointment-bg{% endblock %}
+
+{% block content %}
+<style>
+  .appointment-container {
+    background: url("{% static 'images/appointment-bg.jpg' %}") center/cover no-repeat;
+    min-height: 100vh;
+  }
+
+  .glassmorphism-grey {
+    background: rgba(70, 70, 70, 0.3); /* Grey tint */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 15px;
+    border: 1px solid rgba(200, 200, 200, 0.2);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .glassmorphism-grey h2 {
+    color: #f0f0f0;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .glassmorphism-grey label {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .glassmorphism-grey input,
+  .glassmorphism-grey select,
+  .glassmorphism-grey textarea {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glassmorphism-grey input:focus,
+  .glassmorphism-grey select:focus,
+  .glassmorphism-grey textarea:focus {
+    border-color: #00ffff;
+    box-shadow: 0 0 8px #00ffff;
+  }
+
+  .btn-book {
+    background-color: #00ffff;
+    color: #0b0c10;
+    font-weight: bold;
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.3s;
+    border: none;
+  }
+
+  .btn-book:hover {
+    background-color: #00cccc;
+    box-shadow: 0 0 10px #00ffff;
+  }
+</style>
+
+<div class="appointment-container py-5">
+  <div class="container">
+    <div class="glassmorphism-grey p-4 mx-auto" style="max-width: 600px;">
+      <h2>Book an Appointment</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-book">Book Now</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

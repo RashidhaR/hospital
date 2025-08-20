@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}home-bg{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<header class="hero-section fade-in text-center text-white py-5">
+    <h1>Welcome to MediConnect</h1>
+    <p>Your one-stop portal for appointments, doctor profiles, pharmacy, and more.</p>
+    <a href="{% url 'book_appointment' %}" class="btn btn-primary btn-lg mt-4">Start Booking</a>
+</header>
+
+<!-- DOCTORS SECTION -->
+<section class="doctors-section fade-in mt-5">
+    <h2 class="text-center mb-4">Our Expert Doctors</h2>
+    <div class="doctor-cards d-flex flex-wrap justify-content-center gap-4">
+        <div class="card text-center" style="width: 14rem;">
+            <img src="{% static 'images/femaledoc1.jpg' %}" class="card-img-top" alt="Dr. Anjali">
+            <div class="card-body">
+                <h5 class="card-title">Dr. Anjali</h5>
+                <p class="card-text">Cardiologist</p>
+            </div>
+        </div>
+        <div class="card text-center" style="width: 14rem;">
+            <img src="{% static 'images/maledoc1.jpg' %}" class="card-img-top" alt="Dr. Ravi">
+            <div class="card-body">
+                <h5 class="card-title">Dr. Ravi</h5>
+                <p class="card-text">Neurologist</p>
+            </div>
+        </div>
+        <div class="card text-center" style="width: 14rem;">
+            <img src="{% static 'images/femaledoc2.jpg' %}" class="card-img-top" alt="Dr. Sara">
+            <div class="card-body">
+                <h5 class="card-title">Dr. Sara</h5>
+                <p class="card-text">Pediatrician</p>
+            </div>
+        </div>
+        <div class="card text-center" style="width: 14rem;">
+            <img src="{% static 'images/maledoc4.jpg' %}" class="card-img-top" alt="Dr. Sam">
+            <div class="card-body">
+                <h5 class="card-title">Dr. Sam</h5>
+                <p class="card-text">Orthopedic Surgeon</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
